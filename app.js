@@ -245,11 +245,30 @@ navLinks.querySelectorAll("a").forEach(link => {
 
 // ===== Topics Grid & Modal =====
 const topicsGrid = document.getElementById("topicsGrid");
+const topicSearch = document.getElementById("topicSearch");
 const filterBtns = document.querySelectorAll(".filter-btn");
 const topicModal = document.getElementById("topicModal");
+let activeTopicFilter = "all";
 
-function renderTopics(filter = "all") {
-  const items = filter === "all" ? TOPICS : TOPICS.filter(t => t.category === filter);
+function renderTopics(filter = activeTopicFilter) {
+  activeTopicFilter = filter;
+  const query = topicSearch ? topicSearch.value.trim().toLowerCase() : "";
+  const items = TOPICS.filter(t => {
+    const matchesCat = filter === "all" || t.category === filter;
+    const matchesQuery =
+      !query ||
+      t.title.toLowerCase().includes(query) ||
+      t.summary.toLowerCase().includes(query) ||
+      t.label.toLowerCase().includes(query) ||
+      t.points.some(p => p.toLowerCase().includes(query));
+    return matchesCat && matchesQuery;
+  });
+
+  if (items.length === 0) {
+    topicsGrid.innerHTML = `<p class="empty-state" style="grid-column: 1 / -1;">No traffic rules match "${query}". Try another keyword.</p>`;
+    return;
+  }
+
   topicsGrid.innerHTML = items.map(topic => `
     <article class="topic-card" tabindex="0" data-id="${topic.id}" role="button" aria-label="Read ${topic.title}">
       <div class="topic-icon" aria-hidden="true">${topic.icon}</div>
@@ -296,6 +315,10 @@ filterBtns.forEach(btn => {
     renderTopics(btn.dataset.filter);
   });
 });
+
+if (topicSearch) {
+  topicSearch.addEventListener("input", () => renderTopics(activeTopicFilter));
+}
 
 // ===== Interactive Quiz =====
 let currentQuestion = 0;
