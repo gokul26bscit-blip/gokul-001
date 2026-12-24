@@ -300,6 +300,7 @@ filterBtns.forEach(btn => {
 // ===== Interactive Quiz =====
 let currentQuestion = 0;
 let score = 0;
+let userAnswers = [];
 
 const quizStep = document.getElementById("quizStep");
 const quizScore = document.getElementById("quizScore");
@@ -338,6 +339,8 @@ function selectAnswer(selectedIdx) {
     if (idx === selectedIdx && selectedIdx !== q.answer) btn.classList.add("wrong");
   });
 
+  userAnswers[currentQuestion] = selectedIdx;
+
   if (selectedIdx === q.answer) {
     score++;
     quizScore.textContent = `Score: ${score}`;
@@ -367,18 +370,36 @@ function showQuizResult() {
   if (score === QUIZ_QUESTIONS.length) {
     badge.textContent = "Perfect Score!";
     msg.textContent = "Outstanding! You have a clear command of essential traffic rules.";
-  } else if (score >= 3) {
+  } else if (score >= Math.ceil(QUIZ_QUESTIONS.length * 0.6)) {
     badge.textContent = "Great Job!";
-    msg.textContent = "Solid awareness. Review the quick reference anytime you want a fast refresher.";
+    msg.textContent = "Solid awareness. Review your answers below or explore the quick reference anytime.";
   } else {
     badge.textContent = "Keep Learning";
-    msg.textContent = "Good start! Explore the topic guides above and try the quiz again.";
+    msg.textContent = "Good start! Review the correct answers below and try the quiz again.";
+  }
+
+  const reviewEl = document.getElementById("quizReview");
+  if (reviewEl) {
+    reviewEl.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+      const picked = userAnswers[idx];
+      const isCorrect = picked === q.answer;
+      return `
+        <div class="review-item ${isCorrect ? "is-correct" : "is-wrong"}">
+          <strong>${idx + 1}. ${q.question}</strong>
+          <div class="review-meta">
+            <span>Your answer: <span class="${isCorrect ? "ok" : "bad"}">${q.options[picked]}</span></span>
+            ${isCorrect ? "" : `<span>Correct answer: <span class="ok">${q.options[q.answer]}</span></span>`}
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 }
 
 document.getElementById("restartQuizBtn").addEventListener("click", () => {
   currentQuestion = 0;
   score = 0;
+  userAnswers = [];
   quizResult.classList.add("hidden");
   quizBody.classList.remove("hidden");
   loadQuestion();
