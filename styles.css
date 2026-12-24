@@ -526,6 +526,55 @@ a {
   color: var(--text-muted);
 }
 
+/* ===== Intro Section ===== */
+.intro-section {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.intro-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.intro-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.intro-num {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.intro-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.intro-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 /* ===== Filter Bar & Topics ===== */
 .filter-bar {
   display: flex;
@@ -1223,7 +1272,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .topics-grid {
+  .topics-grid,
+  .intro-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1259,6 +1309,7 @@ a {
   }
 
   .topics-grid,
+  .intro-grid,
   .highlights-grid,
   .about-grid,
   .contact-row {
