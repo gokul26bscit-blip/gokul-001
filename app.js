@@ -388,6 +388,18 @@ document.addEventListener("keydown", e => {
   }
 });
 
+// ===== Contact Form =====
+const contactForm = document.getElementById("contactForm");
+const contactStatus = document.getElementById("contactStatus");
+if (contactForm) {
+  contactForm.addEventListener("submit", e => {
+    e.preventDefault();
+    contactStatus.classList.remove("hidden");
+    contactForm.reset();
+    setTimeout(() => contactStatus.classList.add("hidden"), 4000);
+  });
+}
+
 // ===== Init =====
 renderTopics();
 loadQuestion();
