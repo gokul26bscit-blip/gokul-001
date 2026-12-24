@@ -813,6 +813,70 @@ a {
   line-height: 1.45;
 }
 
+/* ===== Road Signs ===== */
+.signs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.sign-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.sign-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.sign-graphic {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.sign-type {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.sign-type.mandatory {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.sign-type.cautionary {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.sign-card h3 {
+  font-size: 1.08rem;
+}
+
+.sign-card p {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 /* ===== Filter Bar & Topics ===== */
 .filter-bar {
   display: flex;
@@ -1513,7 +1577,8 @@ a {
 
   .topics-grid,
   .intro-grid,
-  .india-rules-grid {
+  .india-rules-grid,
+  .signs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1553,6 +1618,7 @@ a {
   .india-rules-grid,
   .vehicle-grid,
   .signals-grid,
+  .signs-grid,
   .highlights-grid,
   .about-grid,
   .contact-row {
