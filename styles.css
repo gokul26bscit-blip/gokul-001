@@ -916,6 +916,77 @@ a {
   line-height: 1.5;
 }
 
+/* ===== Helmet Safety Awareness ===== */
+.helmet-section {
+  padding-top: 24px;
+}
+
+.helmet-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--primary);
+  border-radius: 18px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+}
+
+.helmet-intro h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.helmet-intro p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin-bottom: 16px;
+}
+
+.helmet-law-note {
+  background: var(--primary-soft);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+
+.helmet-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.helmet-tip {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tip-icon {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.helmet-tip strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 3px;
+}
+
+.helmet-tip p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
 /* ===== Filter Bar & Topics ===== */
 .filter-bar {
   display: flex;
@@ -1610,7 +1681,8 @@ a {
 @media (max-width: 960px) {
   .hero-grid,
   .download-banner,
-  .signals-layout {
+  .signals-layout,
+  .helmet-banner {
     grid-template-columns: 1fr;
   }
 
@@ -1660,6 +1732,7 @@ a {
   .signals-grid,
   .signs-grid,
   .functions-grid,
+  .helmet-tips-grid,
   .highlights-grid,
   .about-grid,
   .contact-row {
