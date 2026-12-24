@@ -472,7 +472,6 @@ refCategory.addEventListener("change", renderReference);
 
 // ===== Download Modal =====
 const downloadModal = document.getElementById("downloadModal");
-document.getElementById("downloadApkBtn").addEventListener("click", () => downloadModal.classList.remove("hidden"));
 document.getElementById("closeDownloadModal").addEventListener("click", () => downloadModal.classList.add("hidden"));
 document.getElementById("okDownloadBtn").addEventListener("click", () => downloadModal.classList.add("hidden"));
 downloadModal.addEventListener("click", e => {
