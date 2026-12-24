@@ -987,6 +987,14 @@ a {
   line-height: 1.4;
 }
 
+.seatbelt-section {
+  padding-top: 0;
+}
+
+.seatbelt-banner {
+  border-left-color: var(--success);
+}
+
 /* ===== Filter Bar & Topics ===== */
 .filter-bar {
   display: flex;
