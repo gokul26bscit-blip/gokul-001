@@ -701,6 +701,118 @@ a {
   font-weight: 800;
 }
 
+/* ===== Traffic Signals ===== */
+.signals-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.traffic-light-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.signal-pole {
+  background: #0f172a;
+  border: 4px solid #334155;
+  border-radius: 36px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.light {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: block;
+}
+
+.light.red {
+  background: #ef4444;
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.65);
+}
+
+.light.amber {
+  background: #f59e0b;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.6);
+}
+
+.light.green {
+  background: #10b981;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.6);
+}
+
+.pole-caption {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.signals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.signal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.signal-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.signal-dot.red { background: #ef4444; }
+.signal-dot.amber { background: #f59e0b; }
+.signal-dot.green { background: #10b981; }
+.signal-dot.green-arrow {
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signal-dot.flash {
+  animation: signalPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.signal-card h3 {
+  font-size: 1.02rem;
+  margin-bottom: 4px;
+}
+
+.signal-card p {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 /* ===== Filter Bar & Topics ===== */
 .filter-bar {
   display: flex;
@@ -1394,7 +1506,8 @@ a {
 /* ===== Responsive ===== */
 @media (max-width: 960px) {
   .hero-grid,
-  .download-banner {
+  .download-banner,
+  .signals-layout {
     grid-template-columns: 1fr;
   }
 
@@ -1439,6 +1552,7 @@ a {
   .intro-grid,
   .india-rules-grid,
   .vehicle-grid,
+  .signals-grid,
   .highlights-grid,
   .about-grid,
   .contact-row {
