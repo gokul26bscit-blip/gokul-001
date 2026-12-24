@@ -995,6 +995,78 @@ a {
   border-left-color: var(--success);
 }
 
+/* ===== Speed Limits & Safe Driving ===== */
+.speed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.speed-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.speed-val {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.speed-unit {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.speed-card strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+}
+
+.speed-card p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.safe-practices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.practice-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.practice-item strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.practice-item p {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 /* ===== Filter Bar & Topics ===== */
 .filter-bar {
   display: flex;
@@ -1698,7 +1770,8 @@ a {
   .intro-grid,
   .india-rules-grid,
   .signs-grid,
-  .functions-grid {
+  .functions-grid,
+  .speed-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1741,6 +1814,8 @@ a {
   .signs-grid,
   .functions-grid,
   .helmet-tips-grid,
+  .speed-grid,
+  .safe-practices,
   .highlights-grid,
   .about-grid,
   .contact-row {
