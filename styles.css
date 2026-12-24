@@ -1067,6 +1067,23 @@ a {
   line-height: 1.45;
 }
 
+/* ===== Drunk Driving Awareness ===== */
+.dui-section {
+  padding-top: 48px;
+}
+
+.dui-banner {
+  border-left-color: var(--danger);
+}
+
+.dui-eyebrow {
+  color: var(--danger);
+}
+
+.dui-note {
+  background: var(--danger-bg);
+}
+
 /* ===== Filter Bar & Topics ===== */
 .filter-bar {
   display: flex;
