@@ -813,6 +813,45 @@ a {
   line-height: 1.45;
 }
 
+.signal-functions {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.signal-functions h3 {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 18px;
+}
+
+.functions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.function-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.function-item strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.function-item p {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 /* ===== Road Signs ===== */
 .signs-grid {
   display: grid;
@@ -1578,7 +1617,8 @@ a {
   .topics-grid,
   .intro-grid,
   .india-rules-grid,
-  .signs-grid {
+  .signs-grid,
+  .functions-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1619,6 +1659,7 @@ a {
   .vehicle-grid,
   .signals-grid,
   .signs-grid,
+  .functions-grid,
   .highlights-grid,
   .about-grid,
   .contact-row {
