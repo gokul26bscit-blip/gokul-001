@@ -147,6 +147,61 @@ const QUIZ_QUESTIONS = [
     ],
     answer: 1,
     explanation: "Law enforcement checks typically require a valid license, registration certificate, active insurance, and emissions certificate."
+  },
+  {
+    question: "Under Section 185 of India's Motor Vehicles Act, what is the maximum legal Blood Alcohol Content (BAC) limit?",
+    options: [
+      "80 mg per 100 ml",
+      "50 mg per 100 ml",
+      "30 mg per 100 ml",
+      "100 mg per 100 ml"
+    ],
+    answer: 2,
+    explanation: "Driving with a BAC exceeding 30 mg per 100 ml of blood is a punishable offense carrying heavy fines and/or imprisonment."
+  },
+  {
+    question: "On a two-wheeler in India, who is legally required to wear an ISI-marked helmet?",
+    options: [
+      "Only the rider",
+      "Only on national highways",
+      "Both the rider and the pillion passenger",
+      "Only when driving faster than 40 km/h"
+    ],
+    answer: 2,
+    explanation: "Under Section 129 of the Motor Vehicles Act, both the rider and the pillion passenger must wear a certified helmet with the strap fastened."
+  },
+  {
+    question: "What does a flashing amber traffic light mean?",
+    options: [
+      "Speed up to clear the junction",
+      "Come to a permanent halt",
+      "Slow down and proceed cautiously when clear",
+      "No left turns allowed"
+    ],
+    answer: 2,
+    explanation: "A flashing amber signal warns drivers to reduce speed, watch for cross traffic and pedestrians, and proceed with caution."
+  },
+  {
+    question: "Where should you stop your vehicle when a traffic signal turns red at a zebra crossing?",
+    options: [
+      "Right on top of the zebra crossing",
+      "Behind the white stop line before the zebra crossing",
+      "Halfway past the intersection",
+      "Anywhere as long as hazard lights are on"
+    ],
+    answer: 1,
+    explanation: "Stopping behind the white stop line keeps the zebra crossing clear so pedestrians can cross safely."
+  },
+  {
+    question: "Which digital apps are legally accepted for storing your Driving Licence and RC in India?",
+    options: [
+      "Only a screenshot in your gallery",
+      "DigiLocker or mParivahan",
+      "Any social media app",
+      "Digital copies are never accepted"
+    ],
+    answer: 1,
+    explanation: "Official electronic copies of your Driving Licence, RC, and Insurance in DigiLocker or mParivahan are legally valid during inspections."
   }
 ];
 
